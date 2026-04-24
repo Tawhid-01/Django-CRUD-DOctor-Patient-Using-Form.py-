@@ -1,0 +1,26 @@
+   {% extends "base/base.html" %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Add New Department</h2>
+    <form action="" method="post" novalidate>
+        {% csrf_token %}
+        
+       {{ form|crispy }}
+
+        <button type="submit" class="btn btn-outline-primary">Submit</button>
+    </form>
+
+    <hr>
+
+    <h3>Department List</h3>
+    <ul>
+        {% for d in dept %}
+            <li>{{ d.name }}*</li>
+        {% empty %}
+            <li>No department added yet.</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock content %}

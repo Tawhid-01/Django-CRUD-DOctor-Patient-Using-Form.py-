@@ -1,0 +1,48 @@
+{% extends "base/base.html" %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Add New Doctor</h2>
+    <form action="" method="post" novalidate>
+        {% csrf_token %}
+        
+       {{ form|crispy }}
+
+        <button type="submit" class="btn btn-outline-primary">Submit</button>
+    </form>
+
+    <hr>
+
+    <h3>Doctor List</h3>
+    <ul>
+       
+          <table class="table">
+            <thead>
+               <tr>
+                  <th>Name</th>
+                  <th>Specialization</th>
+                  <th>Email</th>
+                  <th>Department</th>
+               </tr>
+            </thead>
+            <tbody>
+                {% for d in doctor %}
+               <tr>
+                  <td>{{d.name}}</td>
+                  <td>{{d.specialization}}</td>
+                  <td>{{d.email}}</td>
+                  <td>{{d.department}}</td>
+               </tr>
+               {% empty %}
+                <li>No doctors added yet.</li>
+                {% endfor %}
+            </tbody>
+
+          </table>
+        
+           
+       
+    </ul>
+</div>
+{% endblock content %}
